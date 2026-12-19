@@ -175,7 +175,8 @@ function openAccount(which, url) {
       ping();
     });
   }
-  w.loadURL(url || 'https://claude.ai/');
+  // A link that starts a download (like the data export) "aborts" the page load; that's expected.
+  w.loadURL(url || 'https://claude.ai/').catch(() => {});
   w.show();
   w.focus();
   return accountStatus(which);
