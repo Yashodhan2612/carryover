@@ -1,0 +1,107 @@
+{
+  "name": "carryover",
+  "version": "1.1.0",
+  "description": "Move your Claude account (claude.ai and Claude Code) to a new account, step by step",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/smoke.js",
+    "selftest": "electron . --selftest",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win",
+    "dist:mac:arm64": "electron-builder --mac dmg --arm64 --publish never"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "archiver": "8.0.0",
+    "extract-zip": "2.0.1",
+    "marked": "18.4.2"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "productName": "Carryover",
+  "private": true,
+  "build": {
+    "appId": "dev.carryover.app",
+    "productName": "Carryover",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**",
+      "ui/**",
+      "scripts/fixture.js",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "12.0"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "afterPack": "scripts/adhoc-sign.js",
+    "dmg": {
+      "title": "Carryover ${version}",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 280,
+          "y": 360,
+          "type": "file",
+          "path": "build/If macOS blocks Carryover.txt"
+        }
+      ],
+      "window": {
+        "width": 560,
+        "height": 460
+      }
+    }
+  }
+}

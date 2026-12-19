@@ -1,0 +1,14 @@
+Carryover isn't signed with a paid Apple Developer certificate, so the first time you open it
+macOS may say it "can't be opened" or "can't verify the developer". It's safe to allow it:
+
+1. Drag Carryover into Applications (the folder shortcut in this window).
+2. Open Carryover once. When macOS refuses, click Done (or OK).
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to
+   the Carryover message. Confirm with your password or Touch ID.
+4. Open Carryover again. From now on it opens normally.
+
+Older macOS (before 15): right-click Carryover in Applications, choose Open, then Open.
+
+If macOS says the app "is damaged": open Terminal and run
+    xattr -dr com.apple.quarantine /Applications/Carryover.app
+then open it again.

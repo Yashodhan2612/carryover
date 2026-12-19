@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>Carryover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo">↗</span> Carryover</div>
+    <div class="tagline">Move your Claude account to a new email</div>
+
+    <div class="acct-pills">
+      <div class="pill" id="pill-old"><span class="dot"></span><span><b>Old account</b><small class="st">not signed in</small></span></div>
+      <div class="pill" id="pill-new"><span class="dot"></span><span><b>New account</b><small class="st">not signed in</small></span></div>
+    </div>
+
+    <nav id="nav">
+      <a data-go="welcome" class="nav-item">Start here</a>
+      <div class="nav-group">Part A · Old account</div>
+      <a data-go="old-signin" class="nav-item step-link">Sign in to the old account</a>
+      <a data-go="old-export" class="nav-item step-link">Request your data export</a>
+      <a data-go="old-artifacts" class="nav-item step-link">Save your artifacts</a>
+      <a data-go="old-code" class="nav-item step-link">Check Claude Code</a>
+      <a data-go="old-zip" class="nav-item step-link">Create the migration zip</a>
+      <div class="nav-group">Part B · New account</div>
+      <a data-go="new-open" class="nav-item step-link">Open the migration zip</a>
+      <a data-go="new-signin" class="nav-item step-link">Sign in to the new account</a>
+      <a data-go="new-memory" class="nav-item step-link">Memory and working style</a>
+      <a data-go="new-projects" class="nav-item step-link">Recreate projects</a>
+      <a data-go="new-history" class="nav-item step-link">Bring chat history</a>
+      <a data-go="new-artifacts" class="nav-item step-link">Bring artifacts</a>
+      <a data-go="new-code" class="nav-item step-link">Move Claude Code</a>
+      <a data-go="done" class="nav-item">Finish</a>
+    </nav>
+    <div class="side-foot muted"><span id="version"></span> · Your files stay on this Mac.</div>
+  </aside>
+
+  <main id="main">
+    <!-- ============ WELCOME ============ -->
+    <section class="page" id="p-welcome">
+      <h1>Move everything from one Claude account to another</h1>
+      <p class="lead">Carryover walks you through it step by step. Part A collects everything from your <b>old</b> account into one zip file. Part B puts it into your <b>new</b> account. Plan about 30–60 minutes, plus waiting for Anthropic's export email.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>What moves across</h3>
+          <ul class="ticks">
+            <li>Memory and how you like Claude to work</li>
+            <li>Projects: their instructions and knowledge files</li>
+            <li>All chats, as searchable history in a project, plus PDFs</li>
+            <li>Artifacts (Docs, Slides, pages) as PDFs and files</li>
+            <li>Claude Code: sessions, memory, skills, agents, commands, settings, MCP servers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What Claude doesn't allow to move</h3>
+          <ul class="crosses">
+            <li>Old chats can't appear in the new account's chat list. You get them as history files Claude can read, and as PDFs.</li>
+            <li>Artifact links don't transfer. You get the files and PDFs instead.</li>
+            <li>Paid plans, billing and connected apps are set up again on the new account.</li>
+            <li>API keys and tokens are removed from the zip on purpose. You re-enter them.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>How sign-in works</h3>
+        <p>Carryover opens claude.ai in its own windows: one for the <b>old</b> account and one for the <b>new</b> account. You sign in on claude.ai's own page, so Carryover never sees your password. Each window keeps its own sign-in, separate from each other and from your normal browser, so you can have both accounts open at once.</p>
+        <p class="muted">Tip: on the sign-in page choose <b>Continue with email</b>. Google sign-in may refuse to work inside apps.</p>
+      </div>
+
+      <div class="card">
+        <h3>Doing this on two Macs?</h3>
+        <p>Do Part A on the Mac where you used the old account (that's where Claude Code's data lives). Send yourself the zip, install Carryover on the other Mac, and do Part B there. One Mac works too.</p>
+      </div>
+      <div class="actions"><button class="btn primary big" data-go="old-signin">Start Part A →</button></div>
+    </section>
+
+    <!-- ============ A1 SIGN IN OLD ============ -->
+    <section class="page" id="p-old-signin" data-step="old-signin">
+      <div class="kicker">Part A · Step 1 of 5</div>
+      <h1>Sign in to your old account</h1>
+      <ol class="how">
+        <li>Click <b>Open old account</b>. A window titled <b>OLD account · claude.ai</b> opens beside this one.</li>
+        <li>Sign in with the email of the account you're moving <b>from</b>. If it's already signed in, check the email in the account menu at the bottom left.</li>
+        <li>When the <b>Old account</b> badge on the left turns green, go to the next step.</li>
+      </ol>
+      <div class="row">
+        <button class="btn primary" data-acct-open="old">Open old account</button>
+        <button class="btn ghost" data-acct-signout="old">Sign this window out</button>
+      </div>
+      <div class="status-line" data-acct-status="old"></div>
+      <div class="note">Signed in with the wrong account? Use <b>Sign this window out</b>. It only clears Carryover's window, not your browser or the Claude app.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="old-signin"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ A2 EXPORT ============ -->
+    <section class="page" id="p-old-export" data-step="old-export">
+      <div class="kicker">Part A · Step 2 of 5</div>
+      <h1>Request your data export</h1>
+      <p>This is Anthropic's official copy of all your chats, projects and memory. They email you a download link, usually within minutes, sometimes a few hours.</p>
+      <ol class="how">
+        <li>Click <b>Open export settings</b>. The old account's window goes to <b>Settings → Privacy</b>.</li>
+        <li>Click <b>Export data</b> and confirm.</li>
+        <li>When the email arrives, copy its download link, paste it below and click <b>Download</b>. Carryover saves the zip in the right place.</li>
+      </ol>
+      <div class="row">
+        <button class="btn primary" data-acct-open="old" data-url-path="/settings/data-privacy-controls">Open export settings</button>
+        <button class="btn ghost" data-acct-open="old" data-url-path="/settings">Open all settings</button>
+      </div>
+      <div class="row link-row">
+        <input type="url" id="export-link" placeholder="Paste the download link from the email (https://…)">
+        <button class="btn" id="export-link-go">Download</button>
+      </div>
+      <div class="dl hidden" id="export-dl"></div>
+      <div class="card collected">
+        <h3>Export file</h3>
+        <div id="export-files" class="list"><p class="muted">Nothing yet.</p></div>
+        <div class="row"><button class="btn ghost" id="pick-export">I already downloaded it: choose the .zip…</button><button class="btn ghost" data-open-dir="exportDir">Show folder</button></div>
+      </div>
+      <div class="note">Waiting for the email? Carry on with steps 3 and 4 and come back. If the link shows a sign-in page, sign in there as the old account.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="old-export"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ A3 ARTIFACTS ============ -->
+    <section class="page" id="p-old-artifacts" data-step="old-artifacts">
+      <div class="kicker">Part A · Step 3 of 5</div>
+      <h1>Save your artifacts</h1>
+      <p>Artifacts are the Docs, Slides, Sheets and pages Claude made for you. The data export may not include all of them, so save the ones you want to keep. Everything saved here goes into the migration zip.</p>
+      <ol class="how">
+        <li>Click <b>Open my artifacts</b>. The old account's window shows your artifacts. If it doesn't, click <b>Artifacts</b> in claude.ai's sidebar.</li>
+        <li>Open an artifact. If it has a <b>Download</b> or <b>Export</b> option (Docs often do, as PDF or Word), use it. Carryover catches the file automatically.</li>
+        <li>No download option? Click <b>Save shown page as PDF</b> to save what the window shows.</li>
+        <li>Repeat for each artifact you want. The list below fills up as you go.</li>
+      </ol>
+      <div class="row">
+        <button class="btn primary" data-acct-open="old" data-url-path="/artifacts">Open my artifacts</button>
+        <button class="btn" id="save-page-pdf">Save shown page as PDF</button>
+        <button class="btn ghost" id="add-artifact-folder">Add files I already have…</button>
+      </div>
+      <div class="dl hidden" id="artifact-dl"></div>
+      <div class="card collected">
+        <h3>Saved artifacts <span class="count" id="artifact-count">0</span></h3>
+        <div id="artifact-files" class="list scroll"><p class="muted">Nothing yet.</p></div>
+        <div class="row"><button class="btn ghost" data-open-dir="artifactsDir">Show folder</button></div>
+      </div>
+      <div class="note">"Save shown page as PDF" prints what's visible in the window. Long pieces usually come out better from the artifact's own Download or Export option.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="old-artifacts"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ A4 CODE ============ -->
+    <section class="page" id="p-old-code" data-step="old-code">
+      <div class="kicker">Part A · Step 4 of 5</div>
+      <h1>Check Claude Code on this Mac</h1>
+      <p>If you use Claude Code (in a terminal or the Claude desktop app), its sessions, memory, skills and settings are stored on this Mac. Carryover reads them directly. There's nothing to do except check the numbers.</p>
+      <div class="card"><div class="card-head"><span class="dot" id="code-dot"></span><h3>Claude Code data</h3></div>
+        <p class="muted" id="code-status">Looking…</p><div class="stats" id="code-stats"></div>
+      </div>
+      <div class="note">Sign-in details (<code>.credentials.json</code>) are never copied. API keys and tokens in settings files are removed, unless you turn that off in the next step.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="old-code"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ A5 ZIP ============ -->
+    <section class="page" id="p-old-zip" data-step="old-zip">
+      <div class="kicker">Part A · Step 5 of 5</div>
+      <h1>Create the migration zip</h1>
+      <p>Everything from steps 2–4 goes into one zip, with a PDF of every chat, session and artifact, a summary of your context, and the files for Part B.</p>
+      <div class="checklist" id="zip-checklist"></div>
+      <details class="card options">
+        <summary><h3>Options</h3></summary>
+        <label><input type="checkbox" id="opt-pdf" checked> Make a PDF of every chat and session <span class="muted">(slower; artifacts always get one)</span></label>
+        <label><input type="checkbox" id="opt-mcp" checked> Include MCP server settings</label>
+        <label><input type="checkbox" id="opt-redact" checked> Remove API keys and tokens from settings files <span class="muted">(recommended)</span></label>
+        <label><input type="checkbox" id="opt-history"> Include Claude Code file edit history <span class="muted">(large, rarely needed)</span></label>
+      </details>
+      <div class="actions"><button class="btn primary big" id="do-export">Create migration zip</button></div>
+      <div class="progress hidden" id="exp-progress"><div class="bar"><i></i></div><p class="muted msg"></p></div>
+      <div class="card result hidden" id="exp-result"></div>
+      <div class="note warn">The zip holds your full history. Keep it private, like a password file. Send it only to yourself (AirDrop, or a private folder in your drive), never to a shared channel.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="old-zip"> Done</label><button class="btn" data-next>Start Part B →</button></div>
+    </section>
+
+    <!-- ============ B1 OPEN ============ -->
+    <section class="page" id="p-new-open" data-step="new-open">
+      <div class="kicker">Part B · Step 1 of 7</div>
+      <h1>Open the migration zip</h1>
+      <p>On the Mac where you'll use the new account, open the zip from Part A. Carryover unpacks it into <b id="archive-dir">Documents</b>, so your PDFs and transcripts stay on this Mac.</p>
+      <div class="row"><button class="btn primary" id="pick-bundle">Choose migration zip…</button><button class="btn hidden" id="use-last-zip">Use the zip I just made</button></div>
+      <div class="progress hidden" id="imp-progress"><div class="bar"><i></i></div><p class="muted msg"></p></div>
+      <div class="card summary hidden" id="imp-summary"></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-open"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B2 SIGN IN NEW ============ -->
+    <section class="page" id="p-new-signin" data-step="new-signin">
+      <div class="kicker">Part B · Step 2 of 7</div>
+      <h1>Sign in to your new account</h1>
+      <ol class="how">
+        <li>Click <b>Open new account</b>. A window titled <b>NEW account · claude.ai</b> opens.</li>
+        <li>Sign in, or sign up, with the <b>new</b> email. If you need a paid plan, choose it now: projects and memory may need one.</li>
+        <li>When the <b>New account</b> badge turns green, continue.</li>
+      </ol>
+      <div class="row"><button class="btn primary" data-acct-open="new">Open new account</button><button class="btn ghost" data-acct-signout="new">Sign this window out</button></div>
+      <div class="status-line" data-acct-status="new"></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-signin"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B3 MEMORY ============ -->
+    <section class="page" id="p-new-memory" data-step="new-memory">
+      <div class="kicker">Part B · Step 3 of 7</div>
+      <h1>Give the new account your memory and working style</h1>
+      <p>This text holds what Claude knew about you: your memory, preferences, and how you like it to work.</p>
+      <ol class="how">
+        <li>Click <b>Copy memory text</b>.</li>
+        <li>Click <b>Open new account settings</b> and find <b>Memory</b> (often under Capabilities). If there's an import option, paste the text there.</li>
+        <li>No import option? Click <b>Open a new chat</b>, paste the text, and add "Please remember all of this about me."</li>
+        <li>Optional: paste the "How I like to work" part into the personal preferences in Settings → Profile.</li>
+      </ol>
+      <textarea id="memory-text" readonly placeholder="Open the migration zip first (Part B, step 1)."></textarea>
+      <div class="row"><button class="btn primary" id="copy-memory">Copy memory text</button><button class="btn" data-acct-open="new" data-url-path="/settings">Open new account settings</button><button class="btn ghost" data-acct-open="new" data-url-path="/new">Open a new chat</button></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-memory"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B4 PROJECTS ============ -->
+    <section class="page" id="p-new-projects" data-step="new-projects">
+      <div class="kicker">Part B · Step 4 of 7</div>
+      <h1>Recreate your projects</h1>
+      <ol class="how">
+        <li>Click <b>Open projects</b> and create a project with the same name. <span class="muted">(Copy name helps.)</span></li>
+        <li>Click <b>Copy instructions</b> and paste them into the new project's instructions.</li>
+        <li>Click <b>Show files</b> and drag the files from the <b>knowledge</b> folder into the project's knowledge area.</li>
+        <li>Tick the project and repeat for the next one.</li>
+      </ol>
+      <div class="row"><button class="btn" data-acct-open="new" data-url-path="/projects">Open projects</button></div>
+      <div id="project-list" class="list"><p class="muted">Open the migration zip first.</p></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-projects"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B5 HISTORY ============ -->
+    <section class="page" id="p-new-history" data-step="new-history">
+      <div class="kicker">Part B · Step 5 of 7</div>
+      <h1>Bring your chat history</h1>
+      <p>Old chats can't be added to the new account's chat list. Instead, Claude gets them as knowledge in one project, so it can find and use anything you discussed before.</p>
+      <ol class="how">
+        <li>Click <b>Open projects</b> and create a project called <b>History from old account</b>. <button class="btn tiny" data-copy="History from old account">Copy name</button></li>
+        <li>Click <b>Show files</b> and drag every file from that folder into the project's knowledge.</li>
+        <li>Then ask in that project, for example: "What did we decide about pricing last month?"</li>
+      </ol>
+      <div class="row"><button class="btn" data-acct-open="new" data-url-path="/projects">Open projects</button></div>
+      <div id="upload-list" class="list"><p class="muted">Open the migration zip first.</p></div>
+      <div class="note">Every chat is also saved as a PDF and a web page in the archive. See Finish.</div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-history"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B6 ARTIFACTS ============ -->
+    <section class="page" id="p-new-artifacts" data-step="new-artifacts">
+      <div class="kicker">Part B · Step 6 of 7</div>
+      <h1>Bring your artifacts</h1>
+      <p>Your artifacts are in the archive as PDFs and original files. Choose what each one needs:</p>
+      <ul class="how">
+        <li><b>Keep for reference:</b> nothing to do. They stay in the archive folder.</li>
+        <li><b>Let Claude use them:</b> drag them into a project's knowledge, for example "History from old account".</li>
+        <li><b>Keep working on one:</b> start a chat, attach its file and ask Claude to "recreate this as a doc" (or slides, or a page). You get a new, editable artifact.</li>
+      </ul>
+      <div class="row"><button class="btn" id="show-artifacts">Show artifacts folder</button><button class="btn ghost" data-acct-open="new" data-url-path="/new">Open a new chat</button></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-artifacts"> Done</label><button class="btn" data-next>Next step →</button></div>
+    </section>
+
+    <!-- ============ B7 CODE ============ -->
+    <section class="page" id="p-new-code" data-step="new-code">
+      <div class="kicker">Part B · Step 7 of 7</div>
+      <h1>Move Claude Code</h1>
+      <ol class="how">
+        <li>Click <b>Restore Claude Code data</b>. Sessions, memory, skills, agents, commands, settings and MCP servers are added to this Mac. Existing files are kept, settings are merged, and anything changed is backed up first.</li>
+        <li>Switch Claude Code to the new account. In a terminal, run <code>claude</code>, type <code>/logout</code>, then <code>/login</code>, and sign in with the new email. In the Claude desktop app, sign out and sign back in with the new email.</li>
+        <li>Re-enter any secrets listed below. They were removed from the zip on purpose.</li>
+        <li>Check: run <code>claude --resume</code> in one of your project folders. Your old sessions should be listed.</li>
+      </ol>
+      <div class="row"><button class="btn primary" id="do-restore">Restore Claude Code data</button><button class="btn ghost" id="open-terminal">Open Terminal</button><button class="btn ghost tiny" data-copy="claude">Copy “claude”</button></div>
+      <div class="progress hidden" id="restore-progress"><div class="bar"><i></i></div><p class="muted msg"></p></div>
+      <div class="report hidden" id="restore-report"></div>
+      <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-code"> Done</label><button class="btn" data-next>Finish →</button></div>
+    </section>
+
+    <!-- ============ DONE ============ -->
+    <section class="page" id="p-done">
+      <h1>Finish</h1>
+      <div class="checklist" id="final-checklist"></div>
+      <div class="card">
+        <h3>Your archive</h3>
+        <p>Every chat, Claude Code session and artifact as a web page and PDF, plus <b>CONTEXT.md</b>, a summary of your work and working style.</p>
+        <div class="row"><button class="btn primary" id="open-index">Open archive index</button><button class="btn ghost" id="open-archive">Show archive folder</button></div>
+      </div>
+      <div class="card">
+        <h3>Last checks</h3>
+        <ul class="how">
+          <li>In the new account, ask Claude "What do you know about me?" Its answer should reflect your memory.</li>
+          <li>Reconnect apps (Google Drive, Gmail, GitHub…) in the new account's Settings → Connectors.</li>
+          <li>Keep the old account until you're happy. Then delete the migration zip, or store it somewhere private.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
