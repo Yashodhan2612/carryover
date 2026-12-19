@@ -10,9 +10,8 @@ const path = require('path');
 exports.default = async function afterPack(context) {
   if (context.electronPlatformName !== 'darwin') return;
   const arch = ['ia32', 'x64', 'armv7l', 'arm64', 'universal'][context.arch];
-  const building = (context.packager.platformSpecificBuildOptions.target || []).flatMap((t) => t.arch || []);
-  const universal = building.includes('universal') || process.argv.includes('--universal');
-  if (universal && arch !== 'universal') return;
+  // Universal builds first pack each arch into "mac-universal-<arch>-temp"; skip those.
+  if (/-temp$/.test(path.basename(context.appOutDir))) return;
   const app = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', app], { stdio: 'inherit' });
   execFileSync('codesign', ['--verify', '--deep', '--strict', app], { stdio: 'inherit' });
