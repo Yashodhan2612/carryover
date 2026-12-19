@@ -1,6 +1,6 @@
 {
   "name": "carryover",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Move your Claude account (claude.ai and Claude Code) to a new account, step by step",
   "main": "main.js",
   "scripts": {

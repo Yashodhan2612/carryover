@@ -98,8 +98,9 @@ function renderAccount(s) {
         ? `Waiting for you to sign in, in the window titled "${s.which.toUpperCase()} account · claude.ai".`
         : '';
   });
-  if (s.signedIn && s.which === 'old' && !done['old-signin']) markDone('old-signin');
-  if (s.signedIn && s.which === 'new' && !done['new-signin']) markDone('new-signin');
+  // The sign-in step is ticked exactly when the account really is signed in.
+  const step = `${s.which}-signin`;
+  if (!!done[step] !== !!s.signedIn) markDone(step, !!s.signedIn);
 }
 async function openAccount(which, urlPath) {
   try {
@@ -161,6 +162,31 @@ async function refreshCollected() {
   if (c.exports.length && !done['old-export']) markDone('old-export');
   return c;
 }
+
+// Sign-in link from Claude's email, opened in that account's own window.
+document.querySelectorAll('[data-signin-link-go]').forEach((b) =>
+  b.addEventListener('click', async () => {
+    const which = b.dataset.signinLinkGo;
+    const input = document.querySelector(`[data-signin-link="${which}"]`);
+    try {
+      renderAccount(await api.accountOpenSigninLink(which, input.value));
+      input.value = '';
+    } catch (e) {
+      alert(e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ''));
+    }
+  })
+);
+// Someone clicked "Continue with Google": point them at the email steps.
+api.onSigninHelp(({ which }) => {
+  const step = which === 'old' ? 'old-signin' : 'new-signin';
+  if (store.get('page') !== step) go(step);
+  const n = document.querySelector(`[data-google-help="${which}"]`);
+  if (n) {
+    n.classList.remove('flash');
+    void n.offsetWidth;
+    n.classList.add('flash');
+  }
+});
 
 $('#export-link-go').addEventListener('click', async () => {
   try {

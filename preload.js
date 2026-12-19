@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('carryover', {
   // claude.ai account windows
   accountOpen: (which, url) => ipcRenderer.invoke('account-open', which, url),
   accountOpenExportLink: (url) => ipcRenderer.invoke('account-open-export-link', url),
+  accountOpenSigninLink: (which, url) => ipcRenderer.invoke('account-open-signin-link', which, url),
   accountStatus: (which) => ipcRenderer.invoke('account-status', which),
   accountSignOut: (which) => ipcRenderer.invoke('account-signout', which),
   accountSavePdf: () => ipcRenderer.invoke('account-save-pdf'),
@@ -27,4 +28,5 @@ contextBridge.exposeInMainWorld('carryover', {
   onProgress: (fn) => ipcRenderer.on('progress', (_e, p) => fn(p)),
   onAccount: (fn) => ipcRenderer.on('account', (_e, p) => fn(p)),
   onDownload: (fn) => ipcRenderer.on('download', (_e, p) => fn(p)),
+  onSigninHelp: (fn) => ipcRenderer.on('signin-help', (_e, p) => fn(p)),
 });

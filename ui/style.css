@@ -61,6 +61,8 @@ ol.how, ul.how { padding-left: 22px; margin: 10px 0 14px; } .how li { margin: 6p
 .note { border-left: 3px solid var(--line); padding: 6px 12px; margin: 14px 0; color: var(--muted); font-size: 13px; }
 .note.warn { border-left-color: var(--warn); color: var(--fg); }
 .note ul { margin: 4px 0; padding-left: 18px; }
+.note.flash { animation: flash 1.6s ease-out 2; }
+@keyframes flash { 0%, 40% { background: color-mix(in srgb, var(--warn) 22%, transparent); } 100% { background: transparent; } }
 .dl { background: var(--soft); border-radius: 8px; padding: 7px 10px; font-size: 13px; margin: 8px 0; }
 .collected h3 .count { background: var(--soft); border-radius: 99px; padding: 0 8px; font-size: 12px; margin-left: 4px; }
 .list { display: grid; gap: 6px; margin: 8px 0; } .list.scroll { max-height: 260px; overflow-y: auto; }

@@ -129,12 +129,15 @@ async function accountStatus(which) {
   const w = accountWins[which];
   const open = !!(w && !w.isDestroyed());
   const ses = setupSession(which);
-  // Only checks whether a claude.ai session cookie exists; its value is never read or sent anywhere.
-  const cookies = await ses.cookies.get({ url: 'https://claude.ai' }).catch(() => []);
-  const hasSession = cookies.some((c) => /session/i.test(c.name) && c.value);
+  // Only checks whether claude.ai's sign-in cookie ("sessionKey") exists; its value is never read
+  // or sent anywhere. Other cookies such as "activitySessionId" exist before sign-in, so match exactly.
+  const cookies = await ses.cookies.get({ url: 'https://claude.ai', name: 'sessionKey' }).catch(() => []);
+  const hasSession = cookies.length > 0;
   const url = open ? w.webContents.getURL() : '';
   const onLogin = /\/(login|logout|magic-link|onboarding)/.test(url);
-  return { which, open, url, signedIn: hasSession && !onLogin };
+  // Fallback if the cookie is ever renamed: these pages only load for a signed-in account.
+  const onAppPage = isClaude(url) && /^https:\/\/claude\.ai\/(new|chat\/|chats|recents|project|projects|settings|artifacts)/.test(url);
+  return { which, open, url, signedIn: (hasSession || onAppPage) && !onLogin };
 }
 const pushStatus = async (which) => send('account', await accountStatus(which));
 
@@ -142,11 +145,37 @@ const pushStatus = async (which) => send('account', await accountStatus(which));
 // their link back to the page that opened them: Google's last step (/gsi/transform) hands the
 // sign-in back through that link. Opened in the normal browser, it has nothing to hand back to
 // and stays on a white page.
-const isSignInPopup = (u) => /^https:\/\/(accounts\.google\.com|accounts\.youtube\.com|appleid\.apple\.com|idmsa\.apple\.com)(\/|$)/i.test(u);
+const isSignInPopup = (u) => /^https:\/\/(appleid\.apple\.com|idmsa\.apple\.com)(\/|$)/i.test(u);
+// Google refuses sign-in inside apps ("This browser or app may not be secure"). That's Google's
+// own security rule, so Carryover doesn't try to get around it: it stops the Google flow and
+// explains how to sign in with email instead, which works for accounts made with Google too.
+const isGoogleSignIn = (u) => /^https:\/\/(accounts\.google\.com|accounts\.youtube\.com)(\/|$)/i.test(u);
+const googleNoticeAt = { old: 0, new: 0 };
+function googleNotice(which) {
+  send('signin-help', { which, reason: 'google' });
+  if (Date.now() - googleNoticeAt[which] < 3000) return;
+  googleNoticeAt[which] = Date.now();
+  const parent = accountWins[which] && !accountWins[which].isDestroyed() ? accountWins[which] : win;
+  dialog.showMessageBox(parent, {
+    type: 'info',
+    buttons: ['OK'],
+    message: 'Use "Continue with email" instead of Google',
+    detail:
+      "Google doesn't allow signing in inside apps like Carryover, so the Google button can't work here.\n\n" +
+      'Type the same email address (your Gmail address if you signed up with Google) and click "Continue with email". ' +
+      'This works even if you created the account with Google.\n\n' +
+      'Claude then emails you. If the page asks for a code, type the code from the email. ' +
+      'If the email has a sign-in button, don\'t click it: right-click it, choose Copy Link, and paste it into Carryover under "Paste the sign-in link".',
+  });
+}
 
 function wirePopups(w, which) {
   // claude.ai and sign-in pages open inside this account's storage; anything else opens in the normal browser.
   w.webContents.setWindowOpenHandler(({ url: u }) => {
+    if (isGoogleSignIn(u)) {
+      googleNotice(which);
+      return { action: 'deny' };
+    }
     if (isClaude(u) || isSignInPopup(u) || u === 'about:blank' || u === '') {
       return {
         action: 'allow',
@@ -162,7 +191,16 @@ function wirePopups(w, which) {
     if (/^https:\/\//.test(u)) shell.openExternal(u);
     return { action: 'deny' };
   });
-  // Popups can open popups of their own (Google's account chooser does); apply the same rules.
+  // A Google sign-in can also start as a redirect of the page itself, or inside a blank popup.
+  const stopGoogle = (e, u) => {
+    if (!isGoogleSignIn(u)) return;
+    e.preventDefault();
+    googleNotice(which);
+    if (w !== accountWins[which] && !w.isDestroyed()) w.close();
+  };
+  w.webContents.on('will-navigate', (e, u) => stopGoogle(e, e.url || u));
+  w.webContents.on('will-redirect', (e, u) => stopGoogle(e, e.url || u));
+  // Popups can open popups of their own; apply the same rules.
   w.webContents.on('did-create-window', (child) => {
     wirePopups(child, which);
     // When sign-in finishes in a popup, refresh the account badge.
@@ -221,6 +259,14 @@ ipcMain.handle('account-open-export-link', (_e, url) => {
   const u = String(url || '').trim();
   if (!/^https:\/\/\S+$/.test(u)) throw new Error('Paste the full link from the email. It starts with https://');
   return openAccount('old', u);
+});
+// The sign-in link from Claude's email. Only claude.ai links; it opens in that account's window,
+// the same one that asked for it, so the sign-in lands there.
+ipcMain.handle('account-open-signin-link', (_e, which, url) => {
+  const u = String(url || '').trim();
+  if (!/^https:\/\/\S+$/.test(u)) throw new Error('Paste the full link from the email. It starts with https://');
+  if (!isClaude(u)) throw new Error("That isn't a claude.ai link. In Claude's email, right-click the sign-in button and choose Copy Link.");
+  return openAccount(which, u);
 });
 ipcMain.handle('account-status', (_e, which) => accountStatus(which));
 ipcMain.handle('account-signout', async (_e, which) => {

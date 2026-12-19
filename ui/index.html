@@ -69,7 +69,7 @@
       <div class="card">
         <h3>How sign-in works</h3>
         <p>Carryover opens claude.ai in its own windows: one for the <b>old</b> account and one for the <b>new</b> account. You sign in on claude.ai's own page, so Carryover never sees your password. Each window keeps its own sign-in, separate from each other and from your normal browser, so you can have both accounts open at once.</p>
-        <p class="muted">Tip: on the sign-in page choose <b>Continue with email</b>. Google sign-in may refuse to work inside apps.</p>
+        <p class="muted"><b>Sign in with email, not Google.</b> Google blocks sign-in inside apps. Email sign-in works for every Claude account, including ones made with Google: use the same address.</p>
       </div>
 
       <div class="card">
@@ -85,12 +85,19 @@
       <h1>Sign in to your old account</h1>
       <ol class="how">
         <li>Click <b>Open old account</b>. A window titled <b>OLD account · claude.ai</b> opens beside this one.</li>
-        <li>Sign in with the email of the account you're moving <b>from</b>. If it's already signed in, check the email in the account menu at the bottom left.</li>
+        <li>Type the email of the account you're moving <b>from</b> and click <b>Continue with email</b>. Already signed in? Check the email in the account menu at the bottom left.</li>
+        <li>Claude emails you. If the window asks for a <b>code</b>, type the code from the email there.</li>
+        <li>If the email has a <b>sign-in button</b> instead: don't click it (that would sign in your normal browser, not Carryover). Right-click it, choose <b>Copy Link</b>, paste it below and click <b>Sign in</b>.</li>
         <li>When the <b>Old account</b> badge on the left turns green, go to the next step.</li>
       </ol>
+      <div class="note warn" data-google-help="old"><b>Don't use "Continue with Google".</b> Google blocks sign-in inside apps and shows "This browser or app may not be secure". Email sign-in works even if you created the account with Google: use the same Gmail address.</div>
       <div class="row">
         <button class="btn primary" data-acct-open="old">Open old account</button>
         <button class="btn ghost" data-acct-signout="old">Sign this window out</button>
+      </div>
+      <div class="row link-row">
+        <input type="url" data-signin-link="old" placeholder="Paste the sign-in link from Claude's email (https://claude.ai/…)">
+        <button class="btn" data-signin-link-go="old">Sign in</button>
       </div>
       <div class="status-line" data-acct-status="old"></div>
       <div class="note">Signed in with the wrong account? Use <b>Sign this window out</b>. It only clears Carryover's window, not your browser or the Claude app.</div>
@@ -199,11 +206,18 @@
       <div class="kicker">Part B · Step 2 of 7</div>
       <h1>Sign in to your new account</h1>
       <ol class="how">
-        <li>Click <b>Open new account</b>. A window titled <b>NEW account · claude.ai</b> opens.</li>
-        <li>Sign in, or sign up, with the <b>new</b> email. If you need a paid plan, choose it now: projects and memory may need one.</li>
-        <li>When the <b>New account</b> badge turns green, continue.</li>
+        <li>Click <b>Open new account</b>. A window titled <b>NEW account · claude.ai</b> opens beside this one.</li>
+        <li>Type the email of the account you're moving <b>to</b> and click <b>Continue with email</b>. New to Claude? The same steps create the account. If you need a paid plan, choose it after signing in: projects and memory may need one.</li>
+        <li>Claude emails you. If the window asks for a <b>code</b>, type the code from the email there.</li>
+        <li>If the email has a <b>sign-in button</b> instead: don't click it (that would sign in your normal browser, not Carryover). Right-click it, choose <b>Copy Link</b>, paste it below and click <b>Sign in</b>.</li>
+        <li>When the <b>New account</b> badge on the left turns green, go to the next step.</li>
       </ol>
+      <div class="note warn" data-google-help="new"><b>Don't use "Continue with Google".</b> Google blocks sign-in inside apps and shows "This browser or app may not be secure". Email sign-in works even if you created the account with Google: use the same Gmail address.</div>
       <div class="row"><button class="btn primary" data-acct-open="new">Open new account</button><button class="btn ghost" data-acct-signout="new">Sign this window out</button></div>
+      <div class="row link-row">
+        <input type="url" data-signin-link="new" placeholder="Paste the sign-in link from Claude's email (https://claude.ai/…)">
+        <button class="btn" data-signin-link-go="new">Sign in</button>
+      </div>
       <div class="status-line" data-acct-status="new"></div>
       <div class="foot-actions"><label class="done-box"><input type="checkbox" data-done="new-signin"> Done</label><button class="btn" data-next>Next step →</button></div>
     </section>

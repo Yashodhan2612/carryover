@@ -49,7 +49,7 @@ Windows: run `Carryover-x.y.z-win-x64.exe`. If SmartScreen warns, choose **More 
 
 Open Carryover and follow the steps in the left sidebar. Each step explains what to click, and your progress is saved if you close the app.
 
-- Sign-in: on claude.ai's sign-in page choose **Continue with email**. Google sign-in may refuse to work inside apps.
+- **Sign in with email, not Google.** Google blocks sign-in inside apps ("This browser or app may not be secure"), so Carryover stops the Google button and explains what to do. Type the same address (your Gmail address if you signed up with Google) and click **Continue with email**; it works for every Claude account. If Claude's email asks you to click a button, don't click it: right-click it, choose **Copy Link**, and paste it into Carryover's **Paste the sign-in link** box so the sign-in lands in Carryover's window, not your normal browser.
 - Downloads you make in the **old** account's window (the data export, and any artifact you download as PDF or Word) are saved automatically into `~/Documents/Claude Migration/`.
 - Doing Part A and Part B on different Macs works: send yourself the zip privately.
 
