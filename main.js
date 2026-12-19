@@ -138,6 +138,38 @@ async function accountStatus(which) {
 }
 const pushStatus = async (which) => send('account', await accountStatus(which));
 
+// Sign-in popups (Google, Apple) must open inside the same account window's storage and keep
+// their link back to the page that opened them: Google's last step (/gsi/transform) hands the
+// sign-in back through that link. Opened in the normal browser, it has nothing to hand back to
+// and stays on a white page.
+const isSignInPopup = (u) => /^https:\/\/(accounts\.google\.com|accounts\.youtube\.com|appleid\.apple\.com|idmsa\.apple\.com)(\/|$)/i.test(u);
+
+function wirePopups(w, which) {
+  // claude.ai and sign-in pages open inside this account's storage; anything else opens in the normal browser.
+  w.webContents.setWindowOpenHandler(({ url: u }) => {
+    if (isClaude(u) || isSignInPopup(u) || u === 'about:blank' || u === '') {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          title: ACCOUNTS[which].title,
+          width: isClaude(u) ? 1100 : 520,
+          height: isClaude(u) ? 900 : 700,
+          autoHideMenuBar: true,
+          webPreferences: { partition: ACCOUNTS[which].partition, sandbox: true, contextIsolation: true, nodeIntegration: false },
+        },
+      };
+    }
+    if (/^https:\/\//.test(u)) shell.openExternal(u);
+    return { action: 'deny' };
+  });
+  // Popups can open popups of their own (Google's account chooser does); apply the same rules.
+  w.webContents.on('did-create-window', (child) => {
+    wirePopups(child, which);
+    // When sign-in finishes in a popup, refresh the account badge.
+    child.on('closed', () => pushStatus(which));
+  });
+}
+
 function openAccount(which, url) {
   if (!ACCOUNTS[which]) throw new Error('unknown account');
   setupSession(which);
@@ -159,14 +191,7 @@ function openAccount(which, url) {
       e.preventDefault();
       w.setTitle(`${ACCOUNTS[which].title} — ${w.webContents.getTitle()}`);
     });
-    // Links to claude.ai open inside this account's window; anything else opens in the normal browser.
-    w.webContents.setWindowOpenHandler(({ url: u }) => {
-      if (isClaude(u)) {
-        return { action: 'allow', overrideBrowserWindowOptions: { title: ACCOUNTS[which].title, webPreferences: { partition: ACCOUNTS[which].partition, sandbox: true, contextIsolation: true, nodeIntegration: false } } };
-      }
-      if (/^https:\/\//.test(u)) shell.openExternal(u);
-      return { action: 'deny' };
-    });
+    wirePopups(w, which);
     const ping = () => pushStatus(which);
     w.webContents.on('did-navigate', ping);
     w.webContents.on('did-navigate-in-page', ping);
