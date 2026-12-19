@@ -184,7 +184,7 @@ function openAccount(which, url) {
 
 // ---------- IPC ----------
 ipcMain.handle('scan', () => scan());
-ipcMain.handle('info', () => ({ platform: process.platform, version: app.getVersion(), ...dirs() }));
+ipcMain.handle('info', () => ({ platform: process.platform, version: require('./package.json').version, ...dirs() }));
 
 ipcMain.handle('account-open', (_e, which, url) => {
   if (url && !isClaude(url)) throw new Error('Only claude.ai pages open here.');
